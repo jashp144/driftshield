@@ -128,18 +128,26 @@ from driftshield import DriftDetector, DriftReport
 
 # Create reference (training) and current (inference) datasets
 rng = np.random.default_rng(42)
-reference_df = pd.DataFrame({
-    "income": rng.normal(50000, 15000, 1000),
-    "credit_score": rng.normal(700, 50, 1000),
-    "employment": rng.choice(["full_time", "part_time", "self_employed"], p=[0.7, 0.2, 0.1], size=1000),
-})
+reference_df = pd.DataFrame(
+    {
+        "income": rng.normal(50000, 15000, 1000),
+        "credit_score": rng.normal(700, 50, 1000),
+        "employment": rng.choice(
+            ["full_time", "part_time", "self_employed"], p=[0.7, 0.2, 0.1], size=1000
+        ),
+    }
+)
 
 # Simulate income distribution shift in production batch
-current_df = pd.DataFrame({
-    "income": rng.normal(65000, 20000, 1000),  # Mean & variance shifted
-    "credit_score": rng.normal(700, 50, 1000),  # Stable
-    "employment": rng.choice(["full_time", "part_time", "self_employed"], p=[0.7, 0.2, 0.1], size=1000),
-})
+current_df = pd.DataFrame(
+    {
+        "income": rng.normal(65000, 20000, 1000),  # Mean & variance shifted
+        "credit_score": rng.normal(700, 50, 1000),  # Stable
+        "employment": rng.choice(
+            ["full_time", "part_time", "self_employed"], p=[0.7, 0.2, 0.1], size=1000
+        ),
+    }
+)
 
 # Instantiate detector and compute drift
 detector = DriftDetector(features=["income", "credit_score", "employment"])
