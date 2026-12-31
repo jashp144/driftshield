@@ -1,6 +1,6 @@
 # DriftShield
 
-> **Production-grade tabular data drift detection and continuous model monitoring framework with genuine statistical rigor.**
+> Tabular data drift detection and continuous model monitoring library for Python.
 
 [![CI](https://github.com/jashp144/driftshield/actions/workflows/ci.yml/badge.svg)](https://github.com/jashp144/driftshield/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
@@ -11,31 +11,31 @@
 
 ---
 
-## 📌 Table of Contents
-- [Overview](#-overview)
-- [Key Features](#-key-features)
-- [Architecture](#-architecture)
-- [Installation](#-installation)
-- [Quickstart Guide](#-quickstart-guide)
-- [API Reference](#-api-reference)
-- [Statistical Foundations](#-statistical-foundations)
-- [Performance Benchmarks](#-performance-benchmarks)
-- [Testing & Verification](#-testing--verification)
-- [Contributing](#-contributing)
-- [License & Author](#-license--author)
+## Table of Contents
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Architecture](#architecture)
+- [Installation](#installation)
+- [Quickstart Guide](#quickstart-guide)
+- [API Reference](#api-reference)
+- [Statistical Foundations](#statistical-foundations)
+- [Performance Benchmarks](#performance-benchmarks)
+- [Testing & Verification](#testing--verification)
+- [Contributing](#contributing)
+- [License & Author](#license--author)
 
 ---
 
-## 🌟 Overview
+## Overview
 Machine learning models deployed in production degrade silently when incoming feature distributions shift away from training baselines (covariate shift), when relationships between features and targets evolve (concept shift), or when label distributions change (prior shift).
 
-**DriftShield** is a zero-bloat, mathematically rigorous monitoring library designed for high-throughput production ML pipelines. It provides univariate statistical tests (Kolmogorov-Smirnov, Population Stability Index, normalized Wasserstein distance), discrete categorical evaluations (Chi-Square homogeneity, Jensen-Shannon divergence, categorical PSI), and multivariate RKHS distance estimators (Maximum Mean Discrepancy with Gaussian RBF kernels).
+**DriftShield** is a lightweight statistical monitoring library built for Python ML pipelines. It provides univariate statistical tests (Kolmogorov-Smirnov, Population Stability Index, normalized Wasserstein distance), discrete categorical evaluations (Chi-Square homogeneity, Jensen-Shannon divergence, categorical PSI), and multivariate RKHS distance estimators (Maximum Mean Discrepancy with Gaussian RBF kernels).
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
-- **Genuine Mathematical Algorithms**:
+- **Statistical Drift Tests**:
   - **Two-Sample Kolmogorov-Smirnov Test**: Asymptotic and exact CDF supremum divergence.
   - **Population Stability Index (PSI)**: Adaptive quantile and equal-width binning with $\epsilon$-smoothing.
   - **Wasserstein Distance**: Earth Mover's Distance normalized by reference IQR for scale invariance.
@@ -51,7 +51,7 @@ Machine learning models deployed in production degrade silently when incoming fe
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 +-----------------------------------------------------------------------------------+
@@ -102,7 +102,7 @@ graph TD
 
 ---
 
-## 📦 Installation
+## Installation
 
 ### From Source
 ```bash
@@ -118,7 +118,7 @@ pip install -e ".[dev]"
 
 ---
 
-## ⚡ Quickstart Guide
+## Quickstart Guide
 
 ### 1. Tabular Drift Detection
 ```python
@@ -186,7 +186,7 @@ for alert in alerts:
 
 ---
 
-## 📚 API Reference
+## API Reference
 
 ### `DriftDetector` / `TabularDriftProfiler`
 ```python
@@ -220,7 +220,7 @@ ContinuousModelMonitor(
 
 ---
 
-## 🔬 Statistical Foundations
+## Statistical Foundations
 
 | Metric | Target Data | Mathematical Formula | Primary Threshold |
 |:---|:---|:---|:---|
@@ -233,7 +233,7 @@ ContinuousModelMonitor(
 
 ---
 
-## 📊 Performance Benchmarks
+## Performance Benchmarks
 
 Evaluated on an Intel Core i7 / AMD Ryzen processor across 100 features:
 
@@ -245,7 +245,7 @@ Evaluated on an Intel Core i7 / AMD Ryzen processor across 100 features:
 
 ---
 
-## 🧪 Testing & Verification
+## Testing & Verification
 
 Execute the test suite and verify code quality:
 ```bash
@@ -259,7 +259,7 @@ ruff format --check .
 
 ---
 
-## 🤝 Contributing
+## Contributing
 Contributions are welcome! Please open an issue or pull request adhering to Conventional Commits:
 ```bash
 git commit -m "feat(metrics): add energy distance two-sample evaluator"
@@ -267,6 +267,6 @@ git commit -m "feat(metrics): add energy distance two-sample evaluator"
 
 ---
 
-## 📄 License & Author
+## License & Author
 This project is open-source software licensed under the [MIT License](LICENSE).  
 Authored and maintained by **Jash Patel** ([@jashp144](https://github.com/jashp144) • [jashp144@gmail.com](mailto:jashp144@gmail.com)).
